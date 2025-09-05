@@ -1,0 +1,49 @@
+1. RDBMS strukturalangan, jadval asosida (SQL bilan) ishlaydi; NoSQL esa dynamic schema bilan ishlaydi, hujjat (document), kalit-value, ustunli yoki graf asosli bo'lishi mumkin
+
+2. Atomicity: tranzaksiya yoki to'liq bajariladi, yoki umuman bajarilmaydi. Consistency: har doim ma'lumotlar bazasi to'g'ri holatda bo'ladi. Isolation: parallel bajarilayotgan tranzaksiyalar bir-biriga xalaqit bermaydi. Durability: bajarilgan tranzaksiyalar tizim nosozlikda ham saqlanadi
+
+3. Normalization - ma'lumotlarni redundansiyani kamaytirish va yaxlitlikni oshirish maqsadida bo'lish. 1NF: har bir maydon atomic bo'lishi kerak. 2NF: barcha non-key attributlar primary key bilan to'liq bog'langan bo'lishi kerak. 3NF: non-key attributlar bir-biriga bog'liq bo'lmasligi kerak.
+
+4. Primary Key — jadvalning har bir satrini noyob identifikatsiyalaydi. Foreign Key — boshqa jadvaldagi Primary Key-ga ishora qiladi, referensial yaxlitlikni ta'minlaydi. Unique Key — noyob qiymatlar talab qilinadi, lekin nullable bo'lishi mumkin (Primary Key esa bo'sh bo'lmaydi).
+
+5. Indeks jadval ustunlari bo'yicha qidiruvni tezlashtiradi. Masalan, B-tree indeksi orqali disk I/O kamayadi va qidiruv O(log n) ga tushadi. Lekin, ortiqcha indekslar yozuv vaqtida ortiqcha yuk va joy talab qiladi, shuning uchun optimal tanlash muhim.
+
+6. INNER JOIN - o'zaro mos kelgan satrlar. LEFT JOIN - chap jadval barcha satrlarini, o'ngdagi mos keladiganlarni; RIGHT - aksincha. FULL OUTER JOIN - ikkala jadvalning ham barcha satrlari, mos kelmagani NULL bilan to'ldiriladi.
+
+7. WHERE - GROUP BY yoki aggregationdan oldin satrlarni filtrlaydi. HAVING - aggregation (GROUP BY natijasi) ustida shart tekshiradi.
+
+8. JOIN - alohida tabellarni birlashtirib, bitta so'rov orqali natija olish uchun samarali. Subquery - ichki so'rov kerak bo'lsa; lekin ba'zida samarasiz bo'lishi mumkin. Optimal: ko'pgina hollarda JOIN samaraliroq; ammo murakkab shartlar yoki independent aggregation lozim bo'lsa, subquery foydali bo'ladi.
+
+9. COUNT - qatordagi satrlar soni. SUM - summani hisoblash. AVG - o'rtacha qiymat. MAX/MIN - maksimal/minimal qiymatlarni aniqlaydi. Ko'pincha GROUP BY bilan birga ishlatiladi.
+
+10. Transaction - bir nechta operatsiyani atomik qilib guruhlaydi. COMMIT - barcha operatsiyalarni saqlaydi. ROLLBACK - muvaffaqiyatsizlik holatida avvalgi holatga qaytaradi.
+
+11. JSON-like (BSON) hujjatlar bilan ishlaydi; schema dynamic. Har bir document kolleksiyada mustaqil saqlanadi va ichida nested strukturalar bo'lishi mumkin. Bu moslashuvchan va tez o'zgaruvchi data strukturalar uchun qulay.
+
+12. Ketma-ket operatorlardan iborat (match, group, sort, project) jarayon orqali data maqsadli shaklga keladi. Murakkab analytics, summarization va transformation uchun kuchli vosita.
+
+13. Replication - ma'lumotni ko'p nusxada, bir nechta serverga nusxalab saqlaydi (qulaylik va ishonchlilik uchun). Sharding - ma'lumotni turli serverlarga bo'lib, har bir fragmentni saqlash; bu haqqoniy ko'lamga moslashishga yordam beradi.
+
+14. SQL - aniq schema, murakkab munosabatlar va ACID zarur bo'lsa. NoSQL - schema o'zgaruvchan, katta hajmda data, yuqori throughput kerak bo'lsa. Microservices arxitekturada ko'pincha NoSQL, tranzaksiyalar va analitika uchun esa SQL tanlanadi.
+
+15. B-tree asosli index (default), multi-key index (array). Hash indexlar, compound (composite) indexlar.
+
+16. Query restructure, EXPLAIN plan, partitioning/denormalization. Caching, materialized views yoki stored procedures orqali tezlatish.
+
+17. Asosiy so'rovdan so'ng, har bir yozuv uchun qo'shimcha alohida so'rov yuboriladi. Ya'ni, 1 ta asosiy + N ta qo'shimcha so'rov = N+1 so'rov bajariladi. ORMlardagi lazy loading N+1 muammoga olib keladi, lekin eager loading yordamida barcha kerakli ma'lumotlar oldindan olinib, bu muammo bartaraf etiladi.
+
+18. Avvaldan bir nechta ulanish (connection) ochiq turadi va qayta ishlatiladi. Bu resursni tejaydi va tarmoq overhead'ini pasaytiradi. Dasturda nosozliklarda ulanishlarni optimal boshqarish imkonini beradi.
+
+19. Client-side, server-side yoki distributed cache (Redis, Memcached). TTL, cache invalidation, write-through yoki write-back strategiyalari.
+
+20. EXPLAIN plan ko'rib chiqish. Indeks qo'shish yoki queryni qayta tuzish. Materialized views, partitioning yoki query rewriting orqali optimallashtirish.
+
+21. Deadlock - bir nechta tranzaksiyalar bir-biridan bloklangan holat. Timeout, lock ordering yoki optimistic locking orqali oldini olish mumkin.
+
+22. CAP teoremasiga ko'ra, distributed system bir vaqtning o'zida faqat ikkita xususiyatni kafolatlay oladi: Consistency (C): barcha tugunlarda bir xil ma'lumot bo'ladi. Availability (A): har doim javob qaytariladi. Partition Tolerance (P): tarmoqdagi uzilishlarga chidamli bo'ladi. Ko'pchilik NoSQL bazalar (MongoDB, Cassandra) odatda AP modeliga tayanadi — ya'ni, ular tarmoq uzilishiga bardoshli va doim mavjud bo'ladi, lekin vaqtincha bir xil natija bermasligi mumkin.
+
+23. Full backup, incremental backup, point-in-time recovery. Replikatsiya va log shipping orqali recovery siqilgan muammosiz amalga oshadi.
+
+24. Migration - schema o'zgartirish yoki ma'lumotni yangi tizimga ko'chirish. Tool'lar: Liquibase, Flyway (RDBMS), MongoDB migration tools (NoSQL). CI/CD pipeline orqali kontrolli va rollback mumkin bo'lgan migration jarayoni.
+
+25. Afzalliklari: abstract layer, kodni soddalashtiradi, object-relation mapping. Kamchiliklari: so'rovlar murakkab bo'lganda performance muammolari, N+1 query problemi. Ba'zida raw SQL yoki stored procedure bilan to'g'ridan-to'g'ri ishlash optimal bo'ladi.
